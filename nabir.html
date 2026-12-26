@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зібрати набір | Your Pes</title>
+<meta name="description" content="Зберіть набір чайних бомбочок: 4, 6 або 9 штук, три кольори та два смаки.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="index.html"><img src="img/logo.png" width="48" height="48" alt="">Your Pes</a>
+  <nav aria-label="Меню"><a href="index.html#kolory">Бомбочки</a><a href="zavaryty.html">Як заварити</a><a href="pro-nas.html">Про нас</a></nav>
+  <a class="btn" href="nabir.html" aria-current="page">Зібрати набір</a>
+</header>
+<main>
+<div class="wrap page" id="build">
+    <h1>Зберіть свій <em>набір</em></h1>
+    <div class="build">
+      <div>
+        <fieldset><legend>Скільки бомбочок у коробці</legend><div class="opts" id="sizes"></div></fieldset>
+        <fieldset><legend>Смак</legend><div class="opts two" id="flavors"></div></fieldset>
+        <fieldset><legend>Натискайте на колір, щоб покласти в коробку</legend><div class="opts" id="colors"></div>
+          <p class="state" id="left"></p><div class="tools"><button class="link" id="fill" type="button">Заповнити порівну</button><button class="link" id="clear" type="button">Очистити коробку</button></div></fieldset>
+        <p class="soft">Смаки можна змішувати: оберіть інший смак і додавайте далі. Цифра на бомбочці показує її смак. Щоб прибрати бомбочку, натисніть на неї в коробці.</p>
+      </div>
+      <div class="side">
+        <div class="box" id="box"></div>
+        <p class="state" id="state" role="status"></p>
+        <ul class="sum" id="sum"></ul>
+        <button class="btn" id="send" type="button">Скопіювати замовлення</button>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="soft">Замовлення приймаємо в Instagram. Маєте алергію? Спершу запитайте про склад.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><span>Ти можеш все і навіть більше!</span><a href="https://www.instagram.com/your.pes/">Instagram @your.pes</a></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

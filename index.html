@@ -3,314 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Pes | Чайні бомбочки</title>
+<title>Your Pes | Чайні бомбочки з передбаченням</title>
+<meta name="description" content="Чайні бомбочки з натуральними компонентами з Карпат. Три кольори, два смаки, набори на 4, 6 і 9. До кожної бомбочки передбачення.">
 <link rel="icon" href="img/logo.png">
-<meta name="description" content="Your Pes: чайні бомбочки у формі сердечок і кульок з натуральними компонентами з Карпат.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#1c1846;--soft:#514d7a;--paper:#f7f8ff;--line:#cfd3f2;--lemon:#ffe04a;--tea:#c4263c;--tint:#ffdcdc;
-  --display:"Unbounded","Trebuchet MS",sans-serif;--body:"Onest","Segoe UI",sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
-h1,h2,h3,p{margin:0}
-h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.15}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-.btn{display:inline-block;border:0;border-radius:999px;padding:14px 26px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff}
-.btn:hover{background:#322c74}
-.btn.lemon{background:var(--lemon);color:var(--ink)}
-.btn.lemon:hover{background:#fff08f}
-
-.hero{background:var(--tint);transition:background-color .8s}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
-.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;text-decoration:none}
-.brand img{border-radius:50%}
-.top nav{display:flex;gap:26px}
-.top nav a{text-decoration:none;font-weight:500}
-.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.stage{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:24px 0 64px}
-h1{font-size:clamp(1.95rem,5vw,4rem);line-height:1.05}
-.lead{margin:24px 0 30px;max-width:44ch;font-size:1.12rem}
-.brew{text-align:center}
-.brew svg{width:min(100%,430px);display:block;margin:auto}
-.picker{display:flex;justify-content:center;gap:10px;margin:4px 0 12px}
-.dot{width:44px;height:44px;border-radius:50%;border:4px solid #fff;padding:0;background:var(--c)}
-.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-.now{font-weight:600;min-height:1.6em}
-.again{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:8px}
-
-#bomb{transform-box:fill-box;transform-origin:center}
-#steam{opacity:0}
-.brewed #steam{opacity:.8;transition:opacity 1.5s 2.6s}
-#dye{fill:var(--tea);transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:.85}
-#water{transform:translateY(240px)}
-.petal{transform-box:fill-box;transform-origin:center;transform:scale(0)}
-.brewed #water{transform:none;transition:transform 1.1s ease-out}
-.brewed #bomb{animation:drop 2.4s .5s cubic-bezier(.5,0,.6,1) forwards}
-.brewed #dye{transform:scale(1);transition:transform 2.6s 1.3s cubic-bezier(.2,.6,.3,1)}
-.brewed .petal{transform:scale(1);transition:transform .9s calc(1.8s + var(--i)*.09s) cubic-bezier(.2,1.5,.4,1)}
-@keyframes drop{35%{transform:translateY(205px)}50%{transform:translateY(190px);opacity:1}100%{transform:translateY(205px) scale(1.5);opacity:0}}
-
-section{padding:88px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.head p{max-width:40ch;color:var(--soft)}
-.goods{display:grid;grid-template-columns:repeat(6,1fr);gap:44px 28px}
-.item{grid-column:span 2}
-.item:nth-child(n+4){grid-column:span 3}
-.photos{padding-top:0}
-.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.gal img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}
-.item{display:flex;flex-direction:column}
-.pic{background:var(--t);border-radius:24px;padding:26px}
-.pic svg{display:block;width:min(100%,190px);margin:auto}
-.item h3{font-size:1.2rem;font-weight:600;margin:18px 0 4px}
-.item p{color:var(--soft)}
-.buy{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:16px}
-.add{border:2px solid var(--ink);background:none;border-radius:999px;padding:9px 20px;font-weight:600}
-.add:hover{background:var(--ink);color:#fff}
-.qty{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
-.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;font-weight:600}
-.qty button:hover{background:var(--ink);color:#fff}
-.qty span{min-width:28px;text-align:center;font-weight:600}
-
-.how{background:var(--ink);color:#fff}
-.how ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.how li b{display:block;font:700 1.15rem/1.3 var(--display);color:var(--lemon);margin-bottom:10px}
-.how li{color:#dcdcf5}
-
-.order{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
-.cart{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
-.cart ul{list-style:none;margin:0;padding:0}
-.cart li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.sum{display:flex;justify-content:space-between;font-weight:600;padding:18px 0}
-.sum{gap:16px}
-.sum span:last-child{text-align:right}
-.cart .btn{width:100%;text-align:center}
-.cart .btn:disabled{background:#e4e6f5;color:#5d5a80;cursor:default}
-.msg{min-height:1.6em;margin-top:12px;color:var(--soft)}
-dl{margin:32px 0 0;display:grid;grid-template-columns:auto 1fr;gap:14px 22px}
-dt{color:var(--soft)}dd{margin:0;font-weight:500}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft)}
-
-@media(max-width:860px){
-  .stage,.order{grid-template-columns:1fr}
-  .stage{padding-top:8px;padding-bottom:48px}
-  .goods{grid-template-columns:repeat(2,1fr);gap:36px 18px}
-  .item,.item:nth-child(n+4){grid-column:span 1}
-  .gal{grid-template-columns:repeat(3,1fr)}
-  .how ol{grid-template-columns:1fr;gap:26px}
-  section{padding:64px 0}
-}
-@media(max-width:560px){
-  .top nav a:not(:last-child){display:none}
-  .goods{grid-template-columns:1fr}
-  .gal{grid-template-columns:repeat(2,1fr)}
-  .cart{padding:22px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,.brewed *{transition:none!important;animation:none!important}
-  .brewed #bomb{opacity:0}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header class="hero" id="hero">
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="#hero"><img src="img/logo.png" width="56" height="56" alt="">Your Pes</a>
-      <nav aria-label="Меню"><a href="#goods">Бомбочки</a><a href="#photos">Фото</a><a href="#how">Як заварити</a><a href="#order">Замовити</a></nav>
+<header class="wrap top">
+  <a class="brand" href="index.html"><img src="img/logo.png" width="48" height="48" alt="">Your Pes</a>
+  <nav aria-label="Меню"><a href="index.html#kolory">Бомбочки</a><a href="zavaryty.html">Як заварити</a><a href="pro-nas.html">Про нас</a></nav>
+  <a class="btn" href="nabir.html">Зібрати набір</a>
+</header>
+<main>
+<div class="wrap hero">
+    <div>
+      <h1>Чайні бомбочки з <em>передбаченням</em></h1>
+      <svg class="swoosh" viewBox="0 0 210 22" aria-hidden="true" fill="none" stroke="#8a6bff" stroke-width="3" stroke-linecap="round"><path d="M4 13C60 3 140 2 205 8"/><path d="M40 19C90 11 150 10 192 14" stroke="#f0a8ff"/></svg>
+      <p>Усередині натуральні компоненти з Карпатських гір, зібрані власноруч. До кожної бомбочки додаємо маленький сувій зі словами для вас.</p>
+      <a class="btn" href="nabir.html">Зібрати свій набір</a>
     </div>
-    <div class="stage">
-      <div>
-        <h1>Карпати, що розквітають у чашці</h1>
-        <p class="lead">Чайні бомбочки у формі сердечок і кульок. Усередині натуральні компоненти з Карпатських гір, зібрані власноруч.</p>
-        <a class="btn" href="#goods">Обрати бомбочки</a>
-      </div>
-      <div class="brew">
-        <svg id="cup" viewBox="0 34 400 406" role="img" aria-label="Чайна бомбочка розчиняється в скляній чашці">
-          <defs><clipPath id="in"><path d="M92 196H308L290 366Q285 408 244 408H156Q115 408 110 366Z"/></clipPath></defs>
-          <ellipse cx="200" cy="420" rx="138" ry="11" fill="#1c1846" opacity=".13"/>
-          <path d="M304 232q62-8 58 46t-70 56" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
-          <path d="M84 176H316L298 368Q292 418 246 418H154Q108 418 102 368Z" fill="#fff" opacity=".5"/>
-          <g clip-path="url(#in)">
-            <g id="water"><rect x="80" y="214" width="240" height="210" fill="#fff" opacity=".75"/></g>
-            <g clip-path="url(#level)"><circle id="dye" cx="200" cy="320" r="190"/></g>
-            <g id="petals"></g>
-          </g>
-          <clipPath id="level"><rect x="80" y="214" width="240" height="210"/></clipPath>
-          <g id="steam" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M150 152q-16-20 0-40t0-40"/><path d="M200 146q-16-22 0-44t0-44"/><path d="M250 152q-16-20 0-40t0-40"/></g>
-          <g id="bomb"></g>
-          <path d="M84 176H316L298 368Q292 418 246 418H154Q108 418 102 368Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
-          <path d="M116 226l12 128" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
-        </svg>
-        <div class="picker" id="picker" role="group" aria-label="Оберіть бомбочку для чашки"></div>
-        <p class="now" id="now" aria-live="polite"></p>
-        <button class="again" id="again" type="button">Заварити ще раз</button>
-      </div>
+    <div class="scene"><div class="blob"></div><svg class="orbit" viewBox="0 0 580 600" aria-hidden="true" fill="none"><path d="M118 452C18 330 60 120 250 62" stroke="#a58bff" stroke-opacity=".55"/><path d="M470 118C590 250 540 470 350 548" stroke="#f0a8ff" stroke-opacity=".45"/><circle cx="118" cy="452" r="5" fill="#f0a8ff"/><circle cx="250" cy="62" r="4" fill="#fff"/><circle cx="350" cy="548" r="6" fill="#7e5cff"/><circle cx="545" cy="330" r="3.500" fill="#fff"/></svg>
+      <div class="tile"><button class="bomb" type="button" data-bomb="red" aria-label="Червона бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-red.webp" width="640" height="640" alt=""></button></div>
+      <div class="chip a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 5 20 4c0 10-4 15-12 14M5 19c2-5 5-8 9-10"/></svg></i><span>Карпатські трави<small>зібрані власноруч</small></span></div>
+      <div class="chip b"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 0 3-3V6a2 2 0 1 0-4 0v2h4M12 9h3M12 13h3"/></svg></i><span>Передбачення<small>до кожної бомбочки</small></span></div>
     </div>
   </div>
-</header>
-
-<main>
-  <section id="goods">
-    <div class="wrap">
-      <div class="head"><h2>Бомбочки</h2><p>Оберіть, що подобається, і надішліть нам замовлення в Instagram. Маєте алергію? Спершу запитайте про склад.</p></div>
-      <div class="goods" id="list"></div>
+  <section>
+    <div class="wrap duo">
+      <div class="collage"><img class="big" src="img/hero.webp" width="960" height="1280" loading="lazy" alt="Червоні бомбочки з лимоном у фіолетовому вечірньому світлі"><img class="s s1" src="img/brew-3.webp" width="960" height="960" loading="lazy" alt="Трави й лимон розкрилися в чайнику"><img class="s s2" src="img/hike.webp" width="800" height="800" loading="lazy" alt="Жовта бомбочка в похідному горнятку"><img class="s s3" src="img/logo.png" width="112" height="112" loading="lazy" alt="Логотип Your Pes"></div>
+      <div>
+        <h2>Чай, на який приємно <em>дивитися</em></h2>
+        <p>Прозора оболонка тане в гарячій воді, і в чашці розкриваються трави, ягоди та квіти. Удома ввечері чи біля намету в горах.</p>
+        <a class="btn" href="zavaryty.html">Як заварити</a>
+      </div>
     </div>
   </section>
-
-  <section id="photos" class="photos">
+  <section id="kolory">
     <div class="wrap">
-      <div class="head"><h2>Наживо</h2><p>Більше фото й відгуків у нашому Instagram <a href="https://www.instagram.com/your.pes/">@your.pes</a></p></div>
-      <div class="gal"><img src="img/hearts-red.jpg" width="194" height="194" loading="lazy" alt="Червоні сердечка з часточкою апельсина та сухоцвітом"><img src="img/heart-blue.jpg" width="194" height="194" loading="lazy" alt="Синє сердечко на шахівниці"><img src="img/box.jpg" width="194" height="194" loading="lazy" alt="Коробка з дев’ятьма синіми та жовто-зеленими сердечками"><img src="img/teapot.jpg" width="194" height="194" loading="lazy" alt="Чай із бомбочки у скляному чайнику"><img src="img/outdoors.jpg" width="194" height="194" loading="lazy" alt="Жовто-зелене сердечко в похідній чашці"><img src="img/heart-orange.jpg" width="194" height="194" loading="lazy" alt="Рожеве сердечко поруч із сушеними апельсинами"></div>
+      <div class="center"><h2>Три кольори, два смаки</h2><p>Покрутіть бомбочку, щоб роздивитися її з усіх боків, або натисніть і киньте в чайник.</p></div>
+      <div class="colors">
+      <div class="card"><div class="tile" style="--a:#8c79f2;--b:#e08ab8"><button class="bomb" type="button" data-bomb="red" aria-label="Червона бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-red.webp" width="640" height="640" alt=""></button></div><h3>Червона</h3><span>Сухоцвіт і запашна гілочка</span><button class="btn line" type="button" data-melt="red">Розчинити в чайнику</button></div>
+      <div class="card"><div class="tile" style="--a:#6f5be0;--b:#b7a0f5"><button class="bomb" type="button" data-bomb="yellow" aria-label="Жовта бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-yellow.webp" width="640" height="640" alt=""></button></div><h3>Жовта</h3><span>Шипшина й білі квіти</span><button class="btn line" type="button" data-melt="yellow">Розчинити в чайнику</button></div>
+      <div class="card"><div class="tile" style="--a:#a68df8;--b:#6b50d8"><button class="bomb" type="button" data-bomb="blue" aria-label="Синя бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-blue.webp" width="640" height="640" alt=""></button></div><h3>Синя</h3><span>Часточка апельсина та ягода</span><button class="btn line" type="button" data-melt="blue">Розчинити в чайнику</button></div>
+      </div>
     </div>
   </section>
-
-  <section class="how" id="how">
+  <section>
+    <div class="wrap duo">
+      <div>
+        <h2>У кожної бомбочки своє <em>передбачення</em></h2>
+        <p>Поки чай настоюється, розв'яжіть стрічку й розгорніть сувій. Спробуйте просто зараз.</p>
+        <div class="roll" id="roll"><div><span id="fortune" aria-live="polite"></span></div></div>
+        <button class="btn line" id="unroll" type="button">Розгорнути передбачення</button>
+      </div>
+      <div class="scene photo"><div class="blob"></div><svg class="orbit" viewBox="0 0 580 600" aria-hidden="true" fill="none"><path d="M118 452C18 330 60 120 250 62" stroke="#a58bff" stroke-opacity=".55"/><path d="M470 118C590 250 540 470 350 548" stroke="#f0a8ff" stroke-opacity=".45"/><circle cx="118" cy="452" r="5" fill="#f0a8ff"/><circle cx="250" cy="62" r="4" fill="#fff"/><circle cx="350" cy="548" r="6" fill="#7e5cff"/><circle cx="545" cy="330" r="3.500" fill="#fff"/></svg><div class="tile"><img src="img/wrapped.webp" width="1000" height="1180" loading="lazy" alt="Бомбочка в прозорій обгортці з червоною стрічкою та паперовим сувоєм"></div></div>
+    </div>
+  </section>
+  <section>
     <div class="wrap">
-      <h2>Як заварити</h2>
-      <ol>
-        <li><b>1. Покладіть</b>Бомбочку в чашку або чайник. У прозорому посуді видно найкраще.</li>
-        <li><b>2. Залийте</b>Повільно лийте гарячу воду просто на бомбочку, доки оболонка не розтане.</li>
-        <li><b>3. Розмішайте</b>Дайте чаю настоятися кілька хвилин, перемішайте й куштуйте.</li>
+      <div class="center"><h2>Як замовити</h2></div>
+      <ol class="cards">
+      <li class="num"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg></i><h3>Коробка</h3><p>Оберіть набір на 4, 6 або 9 бомбочок</p><b aria-hidden="true">01</b></li>
+      <li class="num"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.3A4.2 4.2 0 0 1 12 7.600a4.200 4.200 0 0 1 8 1.700C20 15 12 20 12 20z"/></svg></i><h3>Наповнення</h3><p>Поєднайте три кольори та два смаки</p><b aria-hidden="true">02</b></li>
+      <li class="num"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L3.500 10.500l6.500 3 3 6.500zM10 13.500L20 4"/></svg></i><h3>Замовлення</h3><p>Надішліть готовий список нам в Instagram</p><b aria-hidden="true">03</b></li>
+      <li class="num"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7.500 18.500a1.700 1.700 0 1 0 0-.1M17.500 18.500a1.700 1.700 0 1 0 0-.1"/></svg></i><h3>Доставка</h3><p>Оплатіть під час отримання, накладеним платежем</p><b aria-hidden="true">04</b></li>
       </ol>
     </div>
   </section>
-
-  <section id="order">
-    <div class="wrap order">
-      <div>
-        <h2>Ваше замовлення</h2>
-        <dl>
-          <dt>Instagram</dt><dd data-shop="instagram"></dd>
-          <dt>Телефон</dt><dd data-shop="phone"></dd>
-          <dt>Telegram</dt><dd data-shop="telegram"></dd>
-          <dt>Місто</dt><dd data-shop="city"></dd>
-          <dt>Доставка</dt><dd data-shop="delivery"></dd>
-          <dt>Оплата</dt><dd data-shop="payment"></dd>
-        </dl>
-      </div>
-      <div class="cart">
-        <ul id="cart"></ul>
-        <div class="sum" id="sum"></div>
-        <button class="btn" id="send" type="button"></button>
-        <p class="msg" id="msg" role="status"></p>
+  <section>
+    <div class="wrap">
+      <div class="center"><h2>Оберіть розмір коробки</h2></div>
+      <div class="sizes">
+      <a href="nabir.html?size=4"><span class="box" data-box="4" style="max-width:220px"></span><h3>4 бомбочки</h3></a>
+      <a href="nabir.html?size=6"><span class="box" data-box="6" style="max-width:320px"></span><h3>6 бомбочок</h3></a>
+      <a href="nabir.html?size=9"><span class="box" data-box="9" style="max-width:320px"></span><h3>9 бомбочок</h3></a>
       </div>
     </div>
   </section>
 </main>
-<footer><div class="wrap">Your Pes. Ти можеш все і навіть більше!</div></footer>
-
-<script>
-/* ===== ТУТ МІНЯЮТЬСЯ ДАНІ МАГАЗИНУ =====
-   Рядки з порожніми лапками "" на сайті не показуються. */
-const SHOP = {
-  instagram: "your.pes",
-  phone: "",      // "+380..."
-  telegram: "",   // ім'я без @
-  city: "",
-  delivery: "",
-  payment: "Накладений платіж"
-};
-/* price: ціна в гривнях за одну штуку, null = "ціна в Instagram" */
-const GOODS = [
-  {name:"Червоне сердечко",      text:"З часточкою апельсина або сухоцвітом.", price:null, kind:"heart", tea:"#c4263c", tint:"#ffdcdc", petals:["#ff9a3d","#7d0f22","#fff"]},
-  {name:"Синє сердечко",         text:"Глибокий синій колір, ягода та білі квіти.", price:null, kind:"heart", tea:"#0b6f9e", tint:"#cfeaf5", petals:["#fff","#8a1530","#7ccbe8"]},
-  {name:"Жовто-зелене сердечко", text:"Сонячне, з ягодою та білими квітами.", price:null, kind:"heart", tea:"#b3ae1e", tint:"#f1f1bd", petals:["#fff","#8a1530","#6f7d12"]},
-  {name:"Чайна кулька",          text:"Кругла бомбочка. Варіанти дивіться в Instagram.", price:null, kind:"ball", tea:"#d98324", tint:"#ffe7c7", petals:["#ffd23f","#6f7d12","#fff"]},
-  {name:"Коробка сердечок",      text:"Дев'ять сердечок на подарунок. Кольори узгодимо в чаті.", price:null, kind:"box", tea:"#6b3fb5", tint:"#e4d9fa", petals:["#fff","#8a1530","#ffd23f"]}
-];
-const CUP = GOODS.filter(g => g.kind !== "box");
-
-const $ = id => document.getElementById(id);
-const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-document.querySelectorAll("[data-shop]").forEach(el => {
-  const key = el.dataset.shop, val = SHOP[key];
-  if (!val) { el.previousElementSibling.remove(); el.remove(); return; }
-  const url = {phone:"tel:" + val.replace(/[^+\d]/g,""), telegram:"https://t.me/" + val, instagram:"https://www.instagram.com/" + val + "/"}[key];
-  if (url) { const a = document.createElement("a"); a.href = url; a.textContent = key === "phone" ? val : "@" + val; el.append(a); }
-  else el.textContent = val;
-});
-
-const petal = (x,y,r,c,s=1) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0-13C10-7 9 7 0 13C-9 7-10-7 0-13Z" fill="${c}"/>`;
-const INSIDE = [[-22,14,20],[4,22,80],[24,10,-30],[-8,-2,130],[16,-14,40],[-26,-12,-50],[0,36,95],[-4,-28,10]];
-const ball = (g,cx,cy,k=1) => `<g transform="translate(${cx} ${cy}) scale(${k})">
-  <circle r="54" fill="${g.tea}" opacity=".5"/>${INSIDE.map((p,i)=>petal(p[0],p[1],p[2],g.petals[i%3],.95)).join("")}
-  <circle r="54" fill="${g.tea}" opacity=".22"/><circle r="52" fill="none" stroke="#fff" stroke-width="3" opacity=".65"/>
-  <path d="M-36-16A40 40 0 0 1-12-38" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/></g>`;
-
-/* Гранчасте сердечко: зовнішній контур O, внутрішній N, між ними грані */
-const O = [[0,-30],[-19,-48],[-43,-44],[-56,-19],[-46,9],[0,56],[46,9],[56,-19],[43,-44],[19,-48]];
-const N = [[0,-9],[-18,-27],[-31,-24],[-37,-12],[-29,5],[0,33],[29,5],[37,-12],[31,-24],[18,-27]];
-const SHADE = [.3,.38,.22,.05,-.14,-.26,-.16,-.04,.12,.2];
-const heart = (g,cx,cy,k=1) => `<g transform="translate(${cx} ${cy}) scale(${k})"><polygon points="${O.join(" ")}" fill="${g.tea}"/>${
-  O.map((p,i)=>{const j=(i+1)%10,s=SHADE[i];return `<polygon points="${p} ${O[j]} ${N[j]} ${N[i]}" fill="${s>0?"#fff":"#1c1846"}" opacity="${Math.abs(s)}"/>`}).join("")}
-  <polygon points="${N.join(" ")}" fill="#fff" opacity=".12"/>
-  ${petal(-13,-6,-60,g.petals[0],.95)}${petal(13,-8,55,g.petals[0],.95)}${petal(2,9,10,g.petals[2],.9)}${petal(17,8,120,g.petals[0],.7)}
-  <ellipse cx="1" cy="-7" rx="8.5" ry="11" transform="rotate(18)" fill="${g.petals[1]}"/><path d="M-1-13q-3 4-2 8" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/></g>`;
-const box = (g,cx,cy,k=1) => `<g transform="translate(${cx} ${cy}) scale(${k})"><rect x="-58" y="-58" width="116" height="116" rx="7" fill="#fff"/><rect x="-52" y="-52" width="104" height="104" rx="4" fill="#efeafb"/>${
-  [0,1,2,3,4,5,6,7,8].map(n=>heart(GOODS[n%3],(n%3-1)*34,(Math.floor(n/3)-1)*34,.27)).join("")}</g>`;
-const bomb = (g,...a) => ({heart,ball,box})[g.kind](g,...a);
-
-/* Чашка */
-const FLOAT = [[128,228,80],[164,222,20],[204,230,100],[244,223,-30],[280,229,60],[150,276,-20],[226,268,45],[262,300,110],[180,322,10],[138,342,70],[232,356,-50],[194,386,90]];
-let current = 0, timer;
-function brew(i){
-  current = i; const g = CUP[i], cup = $("cup");
-  clearTimeout(timer); cup.classList.remove("brewed");
-  $("hero").style.setProperty("--tea", g.tea); $("hero").style.setProperty("--tint", g.tint);
-  $("bomb").innerHTML = bomb(g,200,100);
-  $("petals").innerHTML = FLOAT.map((p,n)=>`<g class="petal" style="--i:${n}">${petal(p[0],p[1],p[2],g.petals[n%3])}</g>`).join("");
-  $("now").textContent = g.name;
-  [...$("picker").children].forEach((b,n)=>b.setAttribute("aria-pressed", n===i));
-  timer = setTimeout(()=>cup.classList.add("brewed"), still ? 0 : 600);
-}
-CUP.forEach((g,i)=>{
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "dot"; b.style.setProperty("--c", g.tea);
-  b.setAttribute("aria-label", g.name); b.title = g.name; b.onclick = () => brew(i);
-  $("picker").append(b);
-});
-$("again").onclick = () => brew(current);
-
-/* Товари та замовлення */
-const qty = GOODS.map(()=>0);
-const price = g => g.price == null ? '<a href="https://www.instagram.com/your.pes/">ціна в Instagram</a>' : g.price + " грн";
-const stepper = i => `<span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Менше: ${GOODS[i].name}">−</button><span>${qty[i]}</span><button type="button" data-i="${i}" data-d="1" aria-label="Більше: ${GOODS[i].name}">+</button></span>`;
-$("list").innerHTML = GOODS.map((g,i)=>`<article class="item"><div class="pic" style="--t:${g.tint}"><svg viewBox="0 0 130 130" aria-hidden="true">${bomb(g,65,65,1.1)}</svg></div>
-  <h3>${g.name}</h3><p>${g.text}</p><div class="buy"><span>${price(g)}</span><span id="ctl${i}"></span></div></article>`).join("");
-
-function draw(){
-  GOODS.forEach((g,i)=>$("ctl"+i).innerHTML = qty[i] ? stepper(i) : `<button class="add" type="button" data-i="${i}" data-d="1" aria-label="Додати: ${g.name}">Додати</button>`);
-  const picked = GOODS.map((g,i)=>i).filter(i=>qty[i]), n = qty.reduce((a,b)=>a+b,0);
-  $("cart").innerHTML = picked.length ? picked.map(i=>`<li><span>${GOODS[i].name}</span>${stepper(i)}</li>`).join("") : '<li>Поки порожньо. Додайте бомбочки, які сподобалися.</li>';
-  const known = picked.every(i=>GOODS[i].price != null);
-  $("sum").innerHTML = n ? `<span>Разом: ${n} шт.</span><span>${known ? picked.reduce((s,i)=>s+qty[i]*GOODS[i].price,0)+" грн" : 'суму підтвердимо в чаті'}</span>` : "";
-  $("send").disabled = !n;
-  $("send").textContent = "Скопіювати замовлення";
-}
-document.addEventListener("click", e=>{
-  const b = e.target.closest("[data-d]"); if (!b) return;
-  const {i,d} = b.dataset, box = b.closest("#cart") ? "#cart" : "#ctl"+i;
-  qty[i] = Math.max(0, qty[i] + +d); $("msg").textContent = ""; draw();
-  (document.querySelector(`${box} [data-i="${i}"][data-d="${d}"]`) || document.querySelector(`${box} [data-d]`))?.focus({preventScroll:true});
-});
-$("send").onclick = async ()=>{
-  const text = "Вітаю! Хочу замовити чайні бомбочки:\n" + GOODS.map((g,i)=>qty[i] ? `• ${g.name}: ${qty[i]} шт.` : "").filter(Boolean).join("\n");
-  const link = '<a href="https://ig.me/m/' + SHOP.instagram + '" target="_blank" rel="noopener">Відкрийте чат в Instagram</a>';
-  try { await navigator.clipboard.writeText(text); $("msg").innerHTML = "Скопійовано! " + link + " і вставте замовлення в повідомлення."; }
-  catch { $("msg").innerHTML = link + " і надішліть нам цей текст:<br><br>" + text.replace(/\n/g,"<br>"); }
-};
-draw(); brew(0);
-</script>
+<footer><div class="wrap"><span>Ти можеш все і навіть більше!</span><a href="https://www.instagram.com/your.pes/">Instagram @your.pes</a></div></footer>
+<script src="app.js"></script>
+<script src="bomb3d.js"></script>
 </body>
 </html>
