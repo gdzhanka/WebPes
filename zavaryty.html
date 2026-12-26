@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Як заварити | Your Pes</title>
-<meta name="description" content="Як заварити чайну бомбочку: три прості кроки.">
+<meta name="description" content="Як заварити чайну бомбочку: справжнє відео та чотири прості кроки.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,16 +18,22 @@
   <a class="btn" href="nabir.html">Зібрати набір</a>
 </header>
 <main>
-<div class="wrap page">
+<div class="wrap page brewpage">
     <h1>Як заварити <em>бомбочку</em></h1>
-    <ol class="steps">
-      <li><img src="img/brew-2.webp" width="960" height="960" alt="Скляний чайник із гарячою водою поруч із бомбочками"><h2>1. Підготуйте воду</h2><p>Налийте гарячу воду в чайник або велику чашку. У скляному посуді видно найкраще.</p></li>
-      <li><img src="img/hike.webp" width="800" height="800" alt="Жовта бомбочка тане в горнятку з водою"><h2>2. Опустіть бомбочку</h2><p>Зніміть обгортку й обережно покладіть бомбочку у воду. Оболонка почне танути.</p></li>
-      <li><img src="img/brew-3.webp" width="960" height="960" alt="У чайнику розкрилися лимон, ягоди та трави"><h2>3. Зачекайте і читайте</h2><p>Поки розкриваються трави, ягоди й лимон, розгорніть своє передбачення.</p></li>
+    <div class="magic" id="magic"><canvas aria-hidden="true"></canvas>
+      <div class="wish"><p class="say" role="status"></p></div><button class="btn line" type="button" data-again>Ще раз</button></div>
+    <ol class="cues" id="magicSteps">
+      <li><button type="button"><b>1</b><strong>Підготуйте воду</strong><span>Налийте гарячу воду в прозорий чайник або велику чашку.</span></button></li>
+      <li><button type="button"><b>2</b><strong>Опустіть бомбочку</strong><span>Зніміть обгортку й формочку та обережно покладіть її у воду.</span></button></li>
+      <li><button type="button"><b>3</b><strong>Спостерігайте</strong><span>Оболонка тане, розкриваються лимон, ягоди, листя та квіти.</span></button></li>
+      <li><button type="button"><b>4</b><strong>Накрийте й читайте</strong><span>Дайте чаю настоятися й розгорніть своє передбачення.</span></button></li>
     </ol>
+    <p class="next"><a class="btn" href="nabir.html">Зібрати свій набір</a></p>
   </div>
 </main>
 <footer><div class="wrap"><span>Ти можеш все і навіть більше!</span><a href="https://www.instagram.com/your.pes/">Instagram @your.pes</a></div></footer>
 <script src="app.js"></script>
+<script src="bomb3d.js"></script>
+<script src="magic.js"></script>
 </body>
 </html>
