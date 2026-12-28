@@ -38,16 +38,8 @@ const lid = n => OWN.includes(n) ? `img/kryshka-${n}.webp` : once(`l${n}`, async
   const k = Math.min(1.35, Math.min(W, H) / 970), s = soft(405, 400, 180, 240, 10); x.drawImage(s, W / 2 - 87 * k, Math.max(H / 2 - 114 * k, 385), 180 * k, 240 * k);
   return url(c);
 });
-/* Картинка для головної: відкрита коробка й така сама з бантом */
-const shot = (n, colors) => once(`s${n}`, async () => {
-  const [c, x] = sheet(1840, 1332), {cols, W, H} = dims(n), [b, l, ...h] = await Promise.all([box(n), lid(n), ...colors.map(q => art("zapakovana", q))].map(async u => load(await u))), k = Math.min(840 / W, 1100 / H), y = (1332 - H * k) / 2 + 30;
-  x.shadowColor = "rgba(5,9,6,.6)"; x.shadowBlur = 46; x.shadowOffsetY = 30; x.drawImage(b, 60 + (840 - W * k) / 2, y, W * k, H * k); x.drawImage(l, 940 + (840 - W * k) / 2, y, W * k, H * k);
-  x.shadowBlur = 8; x.shadowOffsetY = 5; x.shadowColor = "rgba(40,28,28,.4)";
-  for (let i = 0; i < n; i++) { const im = h[(i % cols + Math.floor(i / cols)) % h.length], w = 340 * k; x.drawImage(im, 60 + (840 - W * k) / 2 + (110 + i % cols * 250 - 35) * k, y + (110 + Math.floor(i / cols) * 250 - 162) * k, w, w * im.height / im.width); }
-  return url(c);
-});
 /* <img data-art="..."> отримує картинку, щойно вона готова */
 const put = (img, src) => { if (typeof src === "string") img.src = src; else src.then(u => img.src = u); };
-window.Vytryna = {T, DRAFT, COLS, esc, form, pcs, onpcs, rgb, art, box, lid, shot, dims, put, look};
+window.Vytryna = {T, DRAFT, COLS, esc, form, pcs, onpcs, rgb, art, box, lid, dims, put, look};
 if (look) addEventListener("DOMContentLoaded", () => { const p = document.createElement("p"); p.className = "draft"; p.innerHTML = `Це ваша чернетка, покупці її ще не бачать. <button class="quiet" type="button">Закрити перегляд</button>`; document.body.prepend(p); p.lastElementChild.onclick = () => { delete sessionStorage.chernetka; location.href = "kabinet.html"; }; });
 })();

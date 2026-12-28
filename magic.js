@@ -6,7 +6,9 @@ const {painter, program, HEAD, NOISE} = lib, calm = matchMedia("(prefers-reduced
 
 /* Час подій, секунди */
 /* спершу церемонія: розпаковка й передбачення тривають Q секунд, потім t = 0 і чайник */
-const Q = 9.8, OPEN = 1.5, READ = 3.5, ROLL = 8.7, HIT = 3.0, BURST = 5.2, LID = 10.2, END = 12.2, CUES = [0, 3.2, Q + .3, Q + LID - .2];
+const Q = 8.0, OPEN = .5, READ = 2.2, ROLL = 6.9, HIT = 3.0, BURST = 5.2, LID = 10.2, END = 12.2;
+/* CUES: коли крок підсвічується; JUMP: куди веде натискання, одразу на саму дію; PACE: проміжки без подій ідуть швидше */
+const CUES = [0, READ - .5, Q - .5, Q + LID - .3], JUMP = [.3, READ - .3, Q + 1.9, Q + LID - .1], PACE = T => { const t = T - Q; return t > -.6 && t < 2.1 ? 1.7 : t > 7.6 && t < LID ? 1.7 : 1; };
 const ease = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
 const QUAD = HEAD + "out vec2 uv;void main(){uv=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(uv*2.-1.,0,1);}";
@@ -278,19 +280,19 @@ const mark = () => { let k = 0; CUES.forEach((c, i) => { if (time >= c) k = i; }
 const clear = () => { for (const s of S) { full(s); g.clearColor(0, 0, 0, 1); g.clear(g.COLOR_BUFFER_BIT); } };
 const next = () => { turn = (turn + 1) % FORTUNES.length; say.textContent = FORTUNES[turn]; };
 function loop(n) {
-  raf = 0; if (!on || document.hidden) return; const real = Math.max(0, (n - prev) / 1000), dt = Math.min(real, .045); prev = n; time += dt;
+  raf = 0; if (!on || document.hidden) return; const real = Math.max(0, (n - prev) / 1000), dt = Math.min(real, .045) * PACE(time); prev = n; time += dt;
   if (time > Q) step(time - Q, dt); draw(time); mark();
   if (++frames > 20 && scale > .6) { slow = slow * .95 + real * .05; if (slow > .042) { scale *= .82; slow = .03; frames = 0; } }
   raf = requestAnimationFrame(loop);
 }
 const wake = () => { if (on && ready && !raf && !calm) { prev = performance.now(); raf = requestAnimationFrame(loop); } };
-function seek(t) { if (t < time || t - time > .1) { if (t < time) { clear(); time = 0; } for (; time < t; time += .033) if (time > Q) step(time - Q, .033); } draw(time); mark(); wake(); }
+function seek(t) { if (t < time || t - time > .1) { if (t < time) { clear(); time = 0; } for (; time < t; time += .066) if (time > Q + 2) step(time - Q, .066); time = t; } draw(time); mark(); wake(); }
 async function play(i = id) { await Promise.all([P.load(i), fill(), hang()]); id = i; ready = true; next(); clear(); time = 0; now = -1; seek(calm ? 6 : 0); }
 new IntersectionObserver(e => { on = e[0].isIntersecting; wake(); }, {threshold:.15}).observe(root);
 document.addEventListener("visibilitychange", wake); addEventListener("resize", () => { if (ready && !raf && cv.clientWidth) draw(time); });
 cv.addEventListener("webglcontextlost", () => root.classList.add("off"));
 clear();
-return {play, seek, go:k => seek(calm ? [.8, 6, Q + 7.5, Q + 13][k] : CUES[k] + .01), hold() { on = false; }, info:() => ({W, H, scale, time, id, ms:slow})};
+return {play, seek, go:k => { root.classList.add("jump"); setTimeout(() => root.classList.remove("jump"), 120); return seek(calm ? [.8, 6, Q + 7.5, Q + 13][k] : JUMP[k]); }, hold() { on = false; }, info:() => ({W, H, scale, time, id, ms:slow})};
 }
 
 /* ---------- сторінка «Як заварити» ---------- */
@@ -299,7 +301,7 @@ if (page) {
   const steps = [...document.querySelectorAll("#magicSteps li")];
   scene = mount(page, {onStep:k => steps.forEach((s, i) => { s.classList.toggle("now", i === k); s.firstElementChild.setAttribute("aria-current", i === k ? "step" : "false"); })});
   if (scene) {
-    steps.forEach((s, i) => { s.firstElementChild.onclick = () => scene.go(i); });
+    steps.forEach((s, i) => { s.firstElementChild.onclick = () => { steps.forEach(q => q.classList.toggle("now", q === s)); requestAnimationFrame(() => setTimeout(() => scene.go(i))); if (page.getBoundingClientRect().top < 0) page.scrollIntoView({block:"start"}); }; });
     page.querySelector("[data-again]").onclick = () => scene.play();
     scene.play().catch(() => page.classList.add("off"));
   }

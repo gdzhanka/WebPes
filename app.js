@@ -1,6 +1,7 @@
 /* Смаки, кольори, коробки й ціни лежать у teksty.js, картинки до них робить vytryna.js */
 const V = window.Vytryna, T = V.T, INSTAGRAM = "your.pes", {esc, pcs, onpcs} = V;
 const COLORS = T.kolory.filter(c => !c.off), SIZES = T.korobky.filter(s => !s.off).map(s => ({...s, ...V.dims(s.n)})).sort((a, b) => a.n - b.n);
+const ROW = SIZES.length === 4 ? 2 : Math.min(3, SIZES.length); /* скільки коробок у рядку на телефоні */
 const FORTUNES = T.peredbachennia, $ = id => document.getElementById(id);
 const title = c => c.name + (c.flavor ? `, ${c.flavor}` : "");
 const pics = root => root.querySelectorAll("[data-art]").forEach(i => { const [kind, id] = i.dataset.art.split(":"); V.put(i, V.art(kind, COLORS.find(c => c.id === id))); });
@@ -37,13 +38,13 @@ if ($("hearts")) {
   h.classList.toggle("many", n !== 3); pics(h);
 }
 
-/* Коробки на головній: ціна перемикає малюнок */
+/* Коробки на головній: вибір змінює гірлянду (girlianda.js) */
 if ($("korobkyLyst")) {
   const ul = $("korobkyLyst"), shots = $("shots"), main = SIZES.some(s => s.n === 9) ? 9 : SIZES[SIZES.length - 1].n;
-  ul.innerHTML = SIZES.map(s => `<li><button type="button" data-size-shot="${s.n}"><span>${pcs(s.n)}</span><b class="price">${s.price} грн<small>${each(s)}</small></b></button><a class="quiet" href="nabir.html?size=${s.n}">Зібрати цю коробку</a></li>`).join("");
+  ul.style.setProperty("--n", ROW); ul.innerHTML = SIZES.map(s => `<li><button type="button" data-size-shot="${s.n}"><span>${pcs(s.n)}</span><b class="price">${s.price} грн<small>${each(s)}</small></b></button><a class="quiet" href="nabir.html?size=${s.n}">Зібрати цю коробку</a></li>`).join("");
   const show = n => {
-    if (!shots.querySelector(`[data-shot="${n}"]`)) { const i = new Image(1840, 1332); i.dataset.shot = n; i.className = "off"; i.alt = `Відкрита коробка на ${onpcs(n)} і така сама закрита коробка з бантом`; shots.append(i); V.put(i, V.shot(n, COLORS)); }
-    ul.querySelectorAll("button").forEach(q => q.setAttribute("aria-pressed", +q.dataset.sizeShot === n)); shots.querySelectorAll("img").forEach(q => q.classList.toggle("off", +q.dataset.shot !== n));
+    ul.querySelectorAll("button").forEach(q => q.setAttribute("aria-pressed", +q.dataset.sizeShot === n));
+    shots.dataset.n = n; document.dispatchEvent(new CustomEvent("korobka", {detail:n}));
   };
   ul.onclick = e => { const b = e.target.closest("button"); if (b) show(+b.dataset.sizeShot); }; show(main);
 }
@@ -65,7 +66,7 @@ if ($("build")) {
   let size = SIZES.find(s => s.n === wanted) || SIZES[Math.min(1, SIZES.length - 1)], balls = [], timer = 0;
 
   const button = (attrs, html) => `<button type="button" class="opt" ${attrs}>${html}</button>`;
-  $("sizes").innerHTML = SIZES.map(s => button(`data-size="${s.n}"`, `<b>${s.n}</b><span>${pcs(s.n).split(" ")[1]}<small>${each(s)}</small></span><i>${s.price} грн</i>`)).join("");
+  $("sizes").style.setProperty("--n", ROW); $("sizes").innerHTML = SIZES.map(s => button(`data-size="${s.n}"`, `<b>${s.n}</b><span>${pcs(s.n).split(" ")[1]}<small>${each(s)}</small></span><i>${s.price} грн</i>`)).join("");
   $("colors").innerHTML = COLORS.map((c, i) => button(`data-color="${i}"`, `<img data-art="bomb:${esc(c.id)}" alt="" width="120" height="120">${esc(c.name)}${c.flavor ? `<small>${esc(c.flavor)}</small>` : ""}`)).join(""); pics($("colors"));
 
   const tie = on => { $("parcel").classList.toggle("tied", on); $("box").inert = on; $("tie").textContent = on ? T.knopky.open : T.knopky.close; };
@@ -132,10 +133,4 @@ if ($("cartItems")) {
     try { await navigator.clipboard.writeText(text); $("msg").innerHTML = `${esc(T.nabir.copied)} ${link} ${esc(T.nabir.paste)}`; }
     catch { $("msg").innerHTML = `${link} ${esc(T.nabir.send)}<br><br>${esc(text).replace(/\n/g, "<br>")}`; }
   };
-}
-
-/* Відео грають, лише коли їх видно; без анімацій лишаються кадри */
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const io = new IntersectionObserver(l => l.forEach(({target:v, isIntersecting:on}) => on ? v.play().catch(() => {}) : v.pause()), {rootMargin:"120px"});
-  document.querySelectorAll("video").forEach(v => io.observe(v));
 }

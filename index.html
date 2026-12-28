@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Pes | Чайні бомбочки з передбаченням</title>
 <meta name="description" content="Чайні бомбочки з натуральними компонентами з Карпат. Три кольори, три смаки, набори на 4, 6 і 9. До кожної бомбочки передбачення.">
-<meta name="theme-color" content="#262d26">
+<meta name="theme-color" content="#15100e">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,14 +29,6 @@
       <button class="bomb" type="button" data-bomb="red" data-story aria-label="Червона бомбочка: подивитися, як трави стають бомбочкою. Стрілки обертають"><img src="img/bomb-red.webp" width="640" height="640" alt=""></button></div>
     <p class="hint">Натисніть на серце й подивіться, як трави стають бомбочкою</p>
   </div>
-  <section class="film">
-    <div class="wrap mid">
-      <h2>Чай, на який приємно дивитися</h2>
-      <p>Прозора оболонка тане в гарячій воді, і розкриваються трави, ягоди та квіти. Цю бомбочку ми заварили просто в горах.</p>
-      <a class="quiet" href="zavaryty.html">Як заварити</a>
-    </div>
-    <div class="live"><video src="video/sontse.mp4" poster="video/sontse.webp" width="592" height="864" muted loop playsinline preload="none" aria-label="Жовта бомбочка світиться на сонці, за нею гори"></video><video src="video/kazanok.mp4" poster="video/kazanok.webp" width="592" height="864" muted loop playsinline preload="none" aria-label="Бомбочка розчиняється в казанку з гарячою водою, і розкриваються трави"></video><video src="video/chai.mp4" poster="video/chai.webp" width="592" height="864" muted loop playsinline preload="none" aria-label="Чай наливають у дві чашки, потім захід сонця над горами"></video></div>
-  </section>
   <section id="kolory">
     <div class="wrap mid"><h2 id="kolorySkilky">Три кольори, три смаки</h2><p>Кожен колір має свій смак. Покрутіть бомбочку, щоб роздивитися її з усіх боків, або натисніть і киньте в чайник.</p></div>
     <div class="hearts" id="hearts">
@@ -54,11 +46,11 @@
       <button class="quiet" id="unroll" type="button">Розгорнути інше</button>
     </div>
   </section>
-  <section class="damask" id="korobky">
+  <section class="gift" id="korobky">
     <div class="wrap">
-      <h2 class="mid">Оберіть свою коробку</h2>
-      <p class="mid sub">Кожна бомбочка загорнута окремо й перев'язана стрічкою разом із сувоєм. Коробка з бантом уже готова до подарунка.</p>
-      <div class="shots" id="shots"><img src="img/pakunok-4.webp" width="1840" height="1332" loading="lazy" data-shot="4" class=off alt="Відкрита коробка на 4 бомбочки у прозорій плівці зі стрічками й сувоями та така сама закрита коробка з бантом"><img src="img/pakunok-6.webp" width="1840" height="1332" loading="lazy" data-shot="6" class=off alt="Відкрита коробка на 6 бомбочок у прозорій плівці зі стрічками й сувоями та така сама закрита коробка з бантом"><img src="img/pakunok-9.webp" width="1840" height="1332" loading="lazy" data-shot="9" alt="Відкрита коробка на 9 бомбочок у прозорій плівці зі стрічками й сувоями та така сама закрита коробка з бантом"></div>
+      <h2>Оберіть свою коробку</h2>
+      <p class="sub">Кожна бомбочка загорнута окремо й перев'язана стрічкою разом із сувоєм. Коробка з бантом уже готова до подарунка.</p>
+      <div class="shots" id="shots" role="img" aria-label="Гірлянда з бомбочок: стільки, скільки в обраній коробці"></div>
       <ul class="sizes" id="korobkyLyst">
       <li><button type="button" data-size-shot="4" aria-pressed="false"><span>4 бомбочки</span><b class="price" data-price="4"></b></button><a class="quiet" href="nabir.html?size=4">Зібрати цю коробку</a></li>
       <li><button type="button" data-size-shot="6" aria-pressed="false"><span>6 бомбочок</span><b class="price" data-price="6"></b></button><a class="quiet" href="nabir.html?size=6">Зібрати цю коробку</a></li>
@@ -73,6 +65,7 @@
 <script src="vytryna.js"></script>
 <script src="app.js"></script>
 <script src="bomb3d.js"></script>
+<script src="girlianda.js"></script>
 <script src="magic.js"></script>
 <script src="story.js"></script>
 </body>
