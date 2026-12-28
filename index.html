@@ -4,91 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Pes | Чайні бомбочки з передбаченням</title>
-<meta name="description" content="Чайні бомбочки з натуральними компонентами з Карпат. Три кольори, два смаки, набори на 4, 6 і 9. До кожної бомбочки передбачення.">
+<meta name="description" content="Чайні бомбочки з натуральними компонентами з Карпат. Три кольори, три смаки, набори на 4, 6 і 9. До кожної бомбочки передбачення.">
+<meta name="theme-color" content="#262d26">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Bad+Script&family=Yeseva+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="wrap top">
-  <a class="brand" href="index.html"><img src="img/logo.png" width="48" height="48" alt="">Your Pes</a>
-  <nav aria-label="Меню"><a href="index.html#kolory">Бомбочки</a><a href="zavaryty.html">Як заварити</a><a href="pro-nas.html">Про нас</a></nav>
+  <nav aria-label="Меню"><a href="index.html#kolory">Бомбочки</a><a href="zavaryty.html">Як заварити</a><a href="pro-nas.html">Про нас</a><a href="koshyk.html">Кошик<b data-cart hidden></b></a></nav>
+  <a class="brand" href="index.html"><img src="img/logo.png" width="56" height="56" alt="">Your Pes</a>
   <a class="btn" href="nabir.html">Зібрати набір</a>
 </header>
 <main>
 <div class="wrap hero">
-    <div>
-      <h1>Чайні бомбочки з <em>передбаченням</em></h1>
-      <svg class="swoosh" viewBox="0 0 210 22" aria-hidden="true" fill="none" stroke="#8a6bff" stroke-width="3" stroke-linecap="round"><path d="M4 13C60 3 140 2 205 8"/><path d="M40 19C90 11 150 10 192 14" stroke="#f0a8ff"/></svg>
+    <h1>Чайні бомбочки з&nbsp;передбаченням</h1>
+    <div class="lead">
       <p>Усередині натуральні компоненти з Карпатських гір, зібрані власноруч. До кожної бомбочки додаємо маленький сувій зі словами для вас.</p>
       <a class="btn" href="nabir.html">Зібрати свій набір</a>
     </div>
-    <div class="scene"><div class="blob"></div><svg class="orbit" viewBox="0 0 580 600" aria-hidden="true" fill="none"><path d="M118 452C18 330 60 120 250 62" stroke="#a58bff" stroke-opacity=".55"/><path d="M470 118C590 250 540 470 350 548" stroke="#f0a8ff" stroke-opacity=".45"/><circle cx="118" cy="452" r="5" fill="#f0a8ff"/><circle cx="250" cy="62" r="4" fill="#fff"/><circle cx="350" cy="548" r="6" fill="#7e5cff"/><circle cx="545" cy="330" r="3.500" fill="#fff"/></svg>
-      <div class="tile"><button class="bomb" type="button" data-bomb="red" data-story aria-label="Червона бомбочка: подивитися, як трави стають бомбочкою. Стрілки обертають"><img src="img/bomb-red.webp" width="640" height="640" alt=""></button></div>
-      <div class="chip a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 5 20 4c0 10-4 15-12 14M5 19c2-5 5-8 9-10"/></svg></i><span>Карпатські трави<small>зібрані власноруч</small></span></div>
-      <div class="chip b"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 0 3-3V6a2 2 0 1 0-4 0v2h4M12 9h3M12 13h3"/></svg></i><span>Передбачення<small>до кожної бомбочки</small></span></div>
-    </div>
+    <div class="wreath"><img src="img/vinok.webp" width="1200" height="1159" alt="Вінок із карпатських трав, квітів і ягід" fetchpriority="high">
+      <button class="bomb" type="button" data-bomb="red" data-story aria-label="Червона бомбочка: подивитися, як трави стають бомбочкою. Стрілки обертають"><img src="img/bomb-red.webp" width="640" height="640" alt=""></button></div>
+    <p class="hint">Натисніть на серце й подивіться, як трави стають бомбочкою</p>
   </div>
-  <section>
-    <div class="wrap duo">
-      <div class="cozy" id="cozy"><canvas role="img" aria-label="Чайна бомбочка розкривається у скляній чашці"></canvas><div class="spots"><button type="button" aria-pressed="true">Удома ввечері</button><button type="button" aria-pressed="false">Біля намету в горах</button></div></div>
-      <div>
-        <h2>Чай, на який приємно <em>дивитися</em></h2>
-        <p>Прозора оболонка тане в гарячій воді, і в чашці розкриваються трави, ягоди та квіти. Удома ввечері чи біля намету в горах.</p>
-        <a class="btn" href="zavaryty.html">Як заварити</a>
-      </div>
+  <section class="film">
+    <div class="wrap mid">
+      <h2>Чай, на який приємно дивитися</h2>
+      <p>Прозора оболонка тане в гарячій воді, і розкриваються трави, ягоди та квіти. Цю бомбочку ми заварили просто в горах.</p>
+      <a class="quiet" href="zavaryty.html">Як заварити</a>
     </div>
+    <div class="live"><video src="video/sontse.mp4" poster="video/sontse.webp" width="592" height="864" muted loop playsinline preload="none" aria-label="Жовта бомбочка світиться на сонці, за нею гори"></video><video src="video/kazanok.mp4" poster="video/kazanok.webp" width="592" height="864" muted loop playsinline preload="none" aria-label="Бомбочка розчиняється в казанку з гарячою водою, і розкриваються трави"></video><video src="video/chai.mp4" poster="video/chai.webp" width="592" height="864" muted loop playsinline preload="none" aria-label="Чай наливають у дві чашки, потім захід сонця над горами"></video></div>
   </section>
   <section id="kolory">
-    <div class="wrap">
-      <div class="center"><h2>Три кольори, два смаки</h2><p>Покрутіть бомбочку, щоб роздивитися її з усіх боків, або натисніть і киньте в чайник.</p></div>
-      <div class="colors">
-      <div class="card"><div class="tile" style="--a:#8c79f2;--b:#e08ab8"><button class="bomb" type="button" data-bomb="red" aria-label="Червона бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-red.webp" width="640" height="640" alt=""></button></div><h3>Червона</h3><span>Сухоцвіт і запашна гілочка</span><button class="btn line" type="button" data-melt="red">Розчинити в чайнику</button></div>
-      <div class="card"><div class="tile" style="--a:#6f5be0;--b:#b7a0f5"><button class="bomb" type="button" data-bomb="yellow" aria-label="Жовта бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-yellow.webp" width="640" height="640" alt=""></button></div><h3>Жовта</h3><span>Шипшина й білі квіти</span><button class="btn line" type="button" data-melt="yellow">Розчинити в чайнику</button></div>
-      <div class="card"><div class="tile" style="--a:#a68df8;--b:#6b50d8"><button class="bomb" type="button" data-bomb="blue" aria-label="Синя бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-blue.webp" width="640" height="640" alt=""></button></div><h3>Синя</h3><span>Часточка апельсина та ягода</span><button class="btn line" type="button" data-melt="blue">Розчинити в чайнику</button></div>
+    <div class="wrap mid"><h2 id="kolorySkilky">Три кольори, три смаки</h2><p>Кожен колір має свій смак. Покрутіть бомбочку, щоб роздивитися її з усіх боків, або натисніть і киньте в чайник.</p></div>
+    <div class="hearts" id="hearts">
+      <div class="heart" data-heart="red"><div class="spray"><img src="img/kvity-red.webp" width="1100" height="660" loading="lazy" alt=""><button class="bomb" type="button" data-bomb="red" aria-label="Червона бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-red.webp" width="640" height="640" alt=""></button></div><h3>Червона</h3><p>Сухоцвіт і запашна гілочка</p><button class="quiet" type="button" data-melt="red">Розчинити в чайнику</button></div>
+      <div class="heart" data-heart="yellow"><div class="spray"><img src="img/kvity-yellow.webp" width="1100" height="660" loading="lazy" alt=""><button class="bomb" type="button" data-bomb="yellow" aria-label="Жовта бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-yellow.webp" width="640" height="640" alt=""></button></div><h3>Жовта</h3><p>Шипшина й білі квіти</p><button class="quiet" type="button" data-melt="yellow">Розчинити в чайнику</button></div>
+      <div class="heart" data-heart="blue"><div class="spray"><img src="img/kvity-blue.webp" width="1100" height="660" loading="lazy" alt=""><button class="bomb" type="button" data-bomb="blue" aria-label="Синя бомбочка: розчинити в чайнику. Стрілки обертають"><img src="img/bomb-blue.webp" width="640" height="640" alt=""></button></div><h3>Синя</h3><p>Часточка апельсина та ягода</p><button class="quiet" type="button" data-melt="blue">Розчинити в чайнику</button></div>
       </div>
+  </section>
+  <section class="plate">
+    <img src="img/wrapped.webp" width="1000" height="1180" loading="lazy" alt="Бомбочка в прозорій обгортці з червоною стрічкою та паперовим сувоєм">
+    <div>
+      <h2>У кожної бомбочки своє передбачення</h2>
+      <p>Поки чай настоюється, розв'яжіть стрічку й розгорніть сувій.</p>
+      <div class="roll open" id="roll"><div><span id="fortune" aria-live="polite"></span></div></div>
+      <button class="quiet" id="unroll" type="button">Розгорнути інше</button>
     </div>
   </section>
-  <section>
-    <div class="wrap duo">
-      <div>
-        <h2>У кожної бомбочки своє <em>передбачення</em></h2>
-        <p>Поки чай настоюється, розв'яжіть стрічку й розгорніть сувій. Спробуйте просто зараз.</p>
-        <div class="roll" id="roll"><div><span id="fortune" aria-live="polite"></span></div></div>
-        <button class="btn line" id="unroll" type="button">Розгорнути передбачення</button>
-      </div>
-      <div class="scene photo"><div class="blob"></div><svg class="orbit" viewBox="0 0 580 600" aria-hidden="true" fill="none"><path d="M118 452C18 330 60 120 250 62" stroke="#a58bff" stroke-opacity=".55"/><path d="M470 118C590 250 540 470 350 548" stroke="#f0a8ff" stroke-opacity=".45"/><circle cx="118" cy="452" r="5" fill="#f0a8ff"/><circle cx="250" cy="62" r="4" fill="#fff"/><circle cx="350" cy="548" r="6" fill="#7e5cff"/><circle cx="545" cy="330" r="3.500" fill="#fff"/></svg><div class="tile"><img src="img/wrapped.webp" width="1000" height="1180" loading="lazy" alt="Бомбочка в прозорій обгортці з червоною стрічкою та паперовим сувоєм"></div></div>
-    </div>
-  </section>
-  <section>
+  <section class="damask" id="korobky">
     <div class="wrap">
-      <div class="center"><h2>Як замовити</h2></div>
-      <ol class="cards">
-      <li class="num"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg></i><h3>Коробка</h3><p>Оберіть набір на 4, 6 або 9 бомбочок</p><b aria-hidden="true">01</b></li>
-      <li class="num"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.3A4.2 4.2 0 0 1 12 7.600a4.200 4.200 0 0 1 8 1.700C20 15 12 20 12 20z"/></svg></i><h3>Наповнення</h3><p>Поєднайте три кольори та два смаки</p><b aria-hidden="true">02</b></li>
-      <li class="num"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L3.500 10.500l6.500 3 3 6.500zM10 13.500L20 4"/></svg></i><h3>Замовлення</h3><p>Надішліть готовий список нам в Instagram</p><b aria-hidden="true">03</b></li>
-      <li class="num"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7.500 18.500a1.700 1.700 0 1 0 0-.1M17.500 18.500a1.700 1.700 0 1 0 0-.1"/></svg></i><h3>Доставка</h3><p>Оплатіть під час отримання, накладеним платежем</p><b aria-hidden="true">04</b></li>
-      </ol>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <div class="center"><h2>Оберіть розмір коробки</h2></div>
-      <div class="sizes">
-      <a href="nabir.html?size=4"><span class="box" data-box="4" style="max-width:220px"></span><h3>4 бомбочки</h3></a>
-      <a href="nabir.html?size=6"><span class="box" data-box="6" style="max-width:320px"></span><h3>6 бомбочок</h3></a>
-      <a href="nabir.html?size=9"><span class="box" data-box="9" style="max-width:320px"></span><h3>9 бомбочок</h3></a>
-      </div>
+      <h2 class="mid">Оберіть свою коробку</h2>
+      <p class="mid sub">Кожна бомбочка загорнута окремо й перев'язана стрічкою разом із сувоєм. Коробка з бантом уже готова до подарунка.</p>
+      <div class="shots" id="shots"><img src="img/pakunok-4.webp" width="1840" height="1332" loading="lazy" data-shot="4" class=off alt="Відкрита коробка на 4 бомбочки у прозорій плівці зі стрічками й сувоями та така сама закрита коробка з бантом"><img src="img/pakunok-6.webp" width="1840" height="1332" loading="lazy" data-shot="6" class=off alt="Відкрита коробка на 6 бомбочок у прозорій плівці зі стрічками й сувоями та така сама закрита коробка з бантом"><img src="img/pakunok-9.webp" width="1840" height="1332" loading="lazy" data-shot="9" alt="Відкрита коробка на 9 бомбочок у прозорій плівці зі стрічками й сувоями та така сама закрита коробка з бантом"></div>
+      <ul class="sizes" id="korobkyLyst">
+      <li><button type="button" data-size-shot="4" aria-pressed="false"><span>4 бомбочки</span><b class="price" data-price="4"></b></button><a class="quiet" href="nabir.html?size=4">Зібрати цю коробку</a></li>
+      <li><button type="button" data-size-shot="6" aria-pressed="false"><span>6 бомбочок</span><b class="price" data-price="6"></b></button><a class="quiet" href="nabir.html?size=6">Зібрати цю коробку</a></li>
+      <li><button type="button" data-size-shot="9" aria-pressed="true"><span>9 бомбочок</span><b class="price" data-price="9"></b></button><a class="quiet" href="nabir.html?size=9">Зібрати цю коробку</a></li>
+      </ul>
+      <p class="order">Поєднайте в коробці улюблені смаки й надішліть готовий список нам <a href="https://www.instagram.com/your.pes/">в&nbsp;Instagram</a>. Оплата на карту або накладеним платежем.</p>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>Ти можеш все і навіть більше!</span><a href="https://www.instagram.com/your.pes/">Instagram @your.pes</a></div></footer>
+<footer><div class="wrap"><span>Ти можеш все і навіть більше!</span><p><a href="https://www.instagram.com/your.pes/">Instagram</a><a href="https://www.tiktok.com/@your.pes">TikTok</a></p></div></footer>
+<script src="teksty.js"></script>
+<script src="vytryna.js"></script>
 <script src="app.js"></script>
 <script src="bomb3d.js"></script>
 <script src="magic.js"></script>
 <script src="story.js"></script>
-<script src="cozy.js"></script>
 </body>
 </html>

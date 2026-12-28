@@ -2,7 +2,7 @@
 (() => {
 const lib = window.yourPes3D; if (!lib) return;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, TAU = 6.2832;
-const CAPS = [[0, "Збираємо трави в Карпатах"], [5.3, "Сушимо їх без поспіху"], [9.3, "Складаємо в сердечко"], [12.9, "І ось ваша чайна бомбочка"]], END = 14.6;
+const CAPS = [0, 5.3, 9.3, 12.9].map((t, i) => [t, TEKSTY.travy[i]]), END = 14.6;
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
 const back = (a, b, x) => { x = cl((x - a) / (b - a)) - 1; return 1 + 2.5 * x * x * x + 1.5 * x * x; };
 const rnd = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -63,7 +63,7 @@ function drawMeadow(t) {
     if (k > 0 && k < 1) { x.globalCompositeOperation = "lighter"; for (let j = 0; j < 7; j++) { const q = cl(k - j * .035), g = ease(0, 1, q); spark(0, mix(X0, X1, g) + Math.sin(j * 5 + i) * 16, mix(Y0, Y1, g) - Math.sin(q * 3.14) * 170 - 60 + Math.cos(j * 3) * 16, 11 - j, (1 - j / 7) * .6); } x.globalCompositeOperation = "source-over"; } x.globalAlpha = 1;
     const l = ease(t0 - .35, t0, t) * (1 - ease(t0 + .62, t0 + .95, t)); if (l > .01) names.push([NAMES[p], px + Math.sin(a) * 545 * s, Math.max(70, py - Math.cos(a) * 545 * s), l]); });
   row(rows[4], 5);
-  x.textAlign = "center"; x.font = "700 50px Caveat, cursive"; for (const [w, X1, Y1, l] of names) { const m = x.measureText(w).width / 2 + 14; x.globalAlpha = l; x.shadowColor = "rgba(20,4,40,.95)"; x.shadowBlur = 14 * k0; x.fillStyle = "#fff6e6"; for (let q = 0; q < 2; q++) x.fillText(w, Math.max(m - X, Math.min(X - m, X1)), Y1); } x.shadowBlur = 0;
+  x.textAlign = "center"; x.font = "400 46px 'Bad Script', cursive"; for (const [w, X1, Y1, l] of names) { const m = x.measureText(w).width / 2 + 14; x.globalAlpha = l; x.shadowColor = "rgba(20,4,40,.95)"; x.shadowBlur = 14 * k0; x.fillStyle = "#fff6e6"; x.strokeStyle = "#fff6e6"; x.lineWidth = 2; x.lineJoin = "round"; const xx = Math.max(m - X, Math.min(X - m, X1)); x.strokeText(w, xx, Y1); x.fillText(w, xx, Y1); } x.shadowBlur = 0;
   x.globalCompositeOperation = "lighter"; for (let i = 0; i < 26; i++) { const u = Math.sin(i * 12.9) * X, y = 600 + (Math.sin(i * 78.2) * .5 + .5) * 340; spark(0, u + Math.sin(t * .7 + i) * 40, y + Math.cos(t * .9 + i * 2) * 26, 6 + 4 * Math.sin(i), .2 + .5 * Math.max(0, Math.sin(t * 2 + i * 1.7))); } x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
 }
 function drawAttic(t, al) {
@@ -125,7 +125,7 @@ function draw(t) {
 let d, cv, cap, dots, time = 0, prev = 0, raf = 0, now = -1, hold = false;
 function build() {
   d = document.createElement("dialog"); d.className = "tea story"; d.setAttribute("aria-label", "Як трави стають бомбочкою");
-  d.innerHTML = `<canvas aria-hidden="true"></canvas><button class="close" type="button" aria-label="Закрити">×</button><div class="tell"><p role="status"></p><i></i><div class="go"><button class="btn line" type="button">Ще раз</button><a class="btn" href="nabir.html">Зібрати набір</a></div></div>`;
+  d.innerHTML = `<canvas aria-hidden="true"></canvas><button class="close" type="button" aria-label="Закрити">×</button><div class="tell"><p role="status"></p><i></i><div class="go"><button class="btn line" type="button">${TEKSTY.knopky.again}</button><a class="btn" href="nabir.html">${TEKSTY.knopky.order}</a></div></div>`;
   document.body.append(d); cv = d.querySelector("canvas"); x = cv.getContext("2d"); cap = d.querySelector("p"); dots = d.querySelector("i"); dots.innerHTML = "<b></b>".repeat(CAPS.length);
   d.querySelector(".close").onclick = () => d.close(); d.querySelector(".go button").onclick = () => { time = 0; play(); };
   d.addEventListener("click", e => { if (e.target === d) d.close(); }); d.addEventListener("close", () => { cancelAnimationFrame(raf); raf = 0; lib.pause(false); });
@@ -136,5 +136,5 @@ function size() { const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(de
 function show() { draw(time); let k = 0; CAPS.forEach((c, i) => { if (time >= c[0]) k = i; }); if (k !== now) { now = k; cap.textContent = CAPS[k][1]; cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in"); [...dots.children].forEach((b, i) => b.classList.toggle("on", i <= k)); } d.classList.toggle("done", time > END); }
 function loop(n) { raf = 0; if (!d.open || hold) return; time += Math.max(0, Math.min((n - prev) / 1000, .05)) * (time > .6 && time < 4.3 ? .62 : 1); prev = n; show(); raf = requestAnimationFrame(loop); }
 function play() { hold = false; now = -1; if (calm) { time = 16; show(); return; } prev = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
-window.yourPesStory = {async art() { await core(); return {spr, bits, glow, lemon}; }, async open() { if (!d) build(); await Promise.all([sprites(), document.fonts.load("700 50px Caveat", "чебрець"), ...["red", "yellow", "blue"].map(i => P.load(i))]); if (!d.open) d.showModal(); lib.pause(true); size(); time = 0; play(); }, seek(t) { hold = true; time = t; show(); }, get time() { return time; }};
+window.yourPesStory = {async art() { await core(); return {spr, bits, glow, lemon}; }, async open() { if (!d) build(); await Promise.all([sprites(), document.fonts.load("400 50px 'Bad Script'", "чебрець"), ...["red", "yellow", "blue"].map(i => P.load(i))]); if (!d.open) d.showModal(); lib.pause(true); size(); time = 0; play(); }, seek(t) { hold = true; time = t; show(); }, get time() { return time; }};
 })();

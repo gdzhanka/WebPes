@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кошик | Your Pes</title>
+<meta name="description" content="Ваше замовлення чайних бомбочок Your Pes.">
+<meta name="theme-color" content="#262d26">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Bad+Script&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <nav aria-label="Меню"><a href="index.html#kolory">Бомбочки</a><a href="zavaryty.html">Як заварити</a><a href="pro-nas.html">Про нас</a><a href="koshyk.html" aria-current="page">Кошик<b data-cart hidden></b></a></nav>
+  <a class="brand" href="index.html"><img src="img/logo.png" width="56" height="56" alt="">Your Pes</a>
+  <a class="btn" href="nabir.html">Зібрати набір</a>
+</header>
+<main>
+<div class="wrap page cart">
+    <h1 class="mid">Ваш кошик</h1>
+    <p class="mid note" id="cartNote" role="status"></p>
+    <div id="cartEmpty" class="mid" hidden><p>Тут поки порожньо. Зберіть свою першу коробку, а ми перев'яжемо її стрічкою.</p><p class="next"><a class="btn" href="nabir.html">Зібрати набір</a></p></div>
+    <div id="cartFull" hidden>
+      <ul class="items" id="cartItems"></ul>
+      <p class="total"><span>Разом</span><b id="cartTotal"></b></p>
+      <div class="send"><button class="btn" id="send" type="button">Скопіювати замовлення</button><a class="quiet" href="nabir.html">Додати ще одну коробку</a></div>
+      <p class="msg" id="msg" role="status"></p>
+      <p class="soft">Скопіюйте замовлення й надішліть його нам в Instagram. Доставку й оплату узгодимо в чаті: на карту або накладеним платежем.</p>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><span>Ти можеш все і навіть більше!</span><p><a href="https://www.instagram.com/your.pes/">Instagram</a><a href="https://www.tiktok.com/@your.pes">TikTok</a></p></div></footer>
+<script src="teksty.js"></script>
+<script src="vytryna.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

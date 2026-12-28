@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk" data-kabinet="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Кабінет | Your Pes</title>
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Bad+Script&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kabinet.css">
+</head>
+<body>
+<header class="wrap khead"><a class="brand" href="index.html"><img src="img/logo.png" width="56" height="56" alt="">Your Pes</a><h1>Кабінет</h1></header>
+<main class="wrap kab">
+  <section aria-labelledby="h1"><h2 id="h1">Бомбочки</h2><p class="soft">Кожна бомбочка має колір і смак. Вимкнену покупці не бачать.</p><div id="kolory"></div><button class="btn line" id="addColor" type="button">Додати бомбочку</button></section>
+  <section aria-labelledby="h2"><h2 id="h2">Коробки й ціни</h2><p class="soft">Ціна вказується за всю коробку, у гривнях.</p><div id="korobky"></div><button class="btn line" id="addBox" type="button">Додати коробку</button></section>
+  <section aria-labelledby="h3"><h2 id="h3">Передбачення</h2><p class="soft">З'являються на головній і в анімації з чайником.</p><div id="fort"></div><button class="btn line" id="addFort" type="button">Додати передбачення</button></section>
+  <section aria-labelledby="h4" id="keybox"><h2 id="h4">Ключ для публікації</h2>
+    <div id="keyOff"><p class="soft">Без ключа ніхто не може змінити сайт, навіть якщо знайде цю сторінку. Ключ створюєте ви у своєму GitHub.</p>
+      <ol class="how"><li>Відкрийте <a href="https://github.com/settings/personal-access-tokens/new?name=Kabinet&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener">сторінку нового ключа на GitHub</a> і увійдіть. Назва й термін дії мають бути вже заповнені.</li><li>У Repository access виберіть Only select repositories, а в списку WebPes.</li><li>Перевірте, що в Permissions є Contents зі значенням Read and write. Якщо немає, додайте.</li><li>Натисніть Generate token. Ключ починається з github_pat_, GitHub показує його один раз. Скопіюйте й вставте сюди. Нікому його не надсилайте.</li></ol>
+      <label class="fld"><span>Ключ</span><input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+      <label class="chk"><input id="keep" type="checkbox"> Запам'ятати на цьому пристрої (лише якщо він ваш)</label>
+      <button class="btn line" id="login" type="button">Під'єднати</button></div>
+    <div id="keyOn" hidden><p>Ключ під'єднано, можна публікувати.</p><button class="quiet" id="logout" type="button">Забути ключ на цьому пристрої</button></div>
+    <p class="msg" id="keyMsg" role="status"></p></section>
+</main>
+<div class="kbar"><div class="wrap"><p id="say" role="status"></p><button class="quiet" id="reset" type="button">Скинути зміни</button><button class="btn line" id="look" type="button">Переглянути</button><button class="btn" id="publish" type="button">Опублікувати</button></div></div>
+<script src="teksty.js"></script>
+<script src="vytryna.js"></script>
+<script src="kabinet.js"></script>
+</body>
+</html>

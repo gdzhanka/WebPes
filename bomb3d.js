@@ -1,6 +1,7 @@
 /* 3D-бомбочки, які можна обертати. Без сторонніх бібліотек. */
 (() => {
-const DYE = {red:[.84,.16,.06], yellow:[.98,.62,.08], blue:[.08,.42,.92]};
+const DYE = {red:[.84,.16,.06], yellow:[.98,.62,.08], blue:[.08,.42,.92]}, KIND = id => ["red", "yellow", "blue"].includes(id) ? id : "blue";
+COLORS.forEach(c => { if (c.tint) DYE[c.id] = Vytryna.rgb(c.tint); });
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- геометрія гранчастого серця ---------- */
@@ -101,7 +102,7 @@ function program(gl, v, f) {
   return {p, u};
 }
 const images = {};
-const image = id => images[id] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `img/tex-${id}.webp`; });
+const image = id => images[id] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; Promise.resolve(Vytryna.art("tex", COLORS.find(c => c.id === id) || {id})).then(u => i.src = u, no); });
 const mesh = heartMesh();
 
 /* Малює бомбочку в будь-якому WebGL-контексті */
@@ -131,7 +132,7 @@ function painter(gl) {
       const melt = o.melt || 0;
       if (melt < 1) { set(H, o.off, o.size); gl.uniform1f(H.u.melt, melt); gl.uniform1f(H.u.burst, o.burst || 0); gl.uniform3fv(H.u.dye, DYE[id]); gl.bindVertexArray(hv.a); gl.drawArrays(gl.TRIANGLES, 0, hv.n); }
       if (!o.bare) {
-        set(D, o.decorOff || o.off, o.size); gl.uniform1f(D.u.lift, id === "blue" ? .16 : id === "red" ? .05 : .13); gl.uniform1f(D.u.fade, 1); gl.bindVertexArray(dv.a); gl.drawArrays(gl.TRIANGLES, 0, dv.n);
+        set(D, o.decorOff || o.off, o.size); gl.uniform1f(D.u.lift, KIND(id) === "blue" ? .16 : id === "red" ? .05 : .13); gl.uniform1f(D.u.fade, 1); gl.bindVertexArray(dv.a); gl.drawArrays(gl.TRIANGLES, 0, dv.n);
       }
       gl.disable(gl.DEPTH_TEST);
     }

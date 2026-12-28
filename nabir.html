@@ -4,42 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Зібрати набір | Your Pes</title>
-<meta name="description" content="Зберіть набір чайних бомбочок: 4, 6 або 9 штук, три кольори та два смаки.">
+<meta name="description" content="Зберіть набір чайних бомбочок: 4, 6 або 9 штук, три кольори й три смаки.">
+<meta name="theme-color" content="#262d26">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Bad+Script&family=Yeseva+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="wrap top">
-  <a class="brand" href="index.html"><img src="img/logo.png" width="48" height="48" alt="">Your Pes</a>
-  <nav aria-label="Меню"><a href="index.html#kolory">Бомбочки</a><a href="zavaryty.html">Як заварити</a><a href="pro-nas.html">Про нас</a></nav>
+  <nav aria-label="Меню"><a href="index.html#kolory">Бомбочки</a><a href="zavaryty.html">Як заварити</a><a href="pro-nas.html">Про нас</a><a href="koshyk.html">Кошик<b data-cart hidden></b></a></nav>
+  <a class="brand" href="index.html"><img src="img/logo.png" width="56" height="56" alt="">Your Pes</a>
   <a class="btn" href="nabir.html" aria-current="page">Зібрати набір</a>
 </header>
 <main>
 <div class="wrap page" id="build">
-    <h1>Зберіть свій <em>набір</em></h1>
+    <h1 class="mid">Зберіть свій набір</h1>
     <div class="build">
-      <div>
-        <fieldset><legend>Скільки бомбочок у коробці</legend><div class="opts" id="sizes"></div></fieldset>
-        <fieldset><legend>Смак</legend><div class="opts two" id="flavors"></div></fieldset>
-        <fieldset><legend>Натискайте на колір, щоб покласти в коробку</legend><div class="opts" id="colors"></div>
-          <p class="state" id="left"></p><div class="tools"><button class="link" id="fill" type="button">Заповнити порівну</button><button class="link" id="clear" type="button">Очистити коробку</button></div></fieldset>
-        <p class="soft">Смаки можна змішувати: оберіть інший смак і додавайте далі. Цифра на бомбочці показує її смак. Щоб прибрати бомбочку, натисніть на неї в коробці.</p>
-      </div>
       <div class="side">
-        <div class="box" id="box"></div>
+        <div class="parcel" id="parcel"><div class="box" id="box"></div><img id="lid" alt=""></div>
         <p class="state" id="state" role="status"></p>
-        <ul class="sum" id="sum"></ul>
-        <button class="btn" id="send" type="button">Скопіювати замовлення</button>
-        <p class="msg" id="msg" role="status"></p>
-        <p class="soft">Замовлення приймаємо в Instagram. Маєте алергію? Спершу запитайте про склад.</p>
+        <div class="tools"><button class="quiet" id="tie" type="button" hidden>Відкрити коробку</button><button class="quiet" id="fill" type="button">Заповнити порівну</button><button class="quiet" id="clear" type="button">Очистити коробку</button></div>
+        <p class="soft">Щоб прибрати бомбочку, натисніть на неї.</p>
+      </div>
+      <div>
+        <fieldset><legend>Коробка</legend><div class="menu" id="sizes"></div></fieldset>
+        <fieldset><legend>Натискайте на колір, щоб покласти в коробку</legend><div class="pick" id="colors"></div><p class="state only" id="left"></p></fieldset>
+        <div class="bill"><ul class="sum" id="sum"></ul>
+          <p class="total"><span>Разом</span><b id="total"></b></p>
+          <button class="btn" id="add" type="button">Додати в кошик</button>
+          <p class="msg" id="msg" role="status"></p>
+          <p class="soft">Замовлення надсилаєте з кошика нам в Instagram. Оплата на карту або накладеним платежем.</p>
+          <p class="soft">Маєте алергію? Спершу запитайте про склад.</p></div>
       </div>
     </div>
   </div>
 </main>
-<footer><div class="wrap"><span>Ти можеш все і навіть більше!</span><a href="https://www.instagram.com/your.pes/">Instagram @your.pes</a></div></footer>
+<footer><div class="wrap"><span>Ти можеш все і навіть більше!</span><p><a href="https://www.instagram.com/your.pes/">Instagram</a><a href="https://www.tiktok.com/@your.pes">TikTok</a></p></div></footer>
+<script src="teksty.js"></script>
+<script src="vytryna.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
